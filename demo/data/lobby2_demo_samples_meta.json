@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-11-17T18:58:46+00:00",
+  "source_parquet": "C:\\Users\\kagga\\OneDrive\\Documents\\Desktop\\ML\\historical_experiment_archive\\cached_data\\lobby2_test_fused_refined_0.5s.parquet",
+  "source_predictions": "outputs/lobby2_test_predictions.csv",
+  "random_seed": 42,
+  "samples_per_cell_requested": 300,
+  "samples_per_cell_actual": {
+    "TP": 300,
+    "TN": 300,
+    "FP": 300,
+    "FN": 300
+  },
+  "n_samples": 1200,
+  "n_feature_columns": 1053,
+  "decision_threshold": 0.4,
+  "max_abs_prob_diff_live_vs_frozen": 6.421371462339565e-08,
+  "mean_abs_prob_diff_live_vs_frozen": 4.794109099816072e-09,
+  "decision_agreement": 1.0,
+  "aggregate_metrics_full_lobby2": {
+    "f1": 0.337094,
+    "precision": 0.313529,
+    "recall": 0.364489,
+    "pr_auc": 0.288962,
+    "roc_auc": 0.880071
+  },
+  "aggregate_confusion_full_lobby2": {
+    "tn": 50252,
+    "fp": 2126,
+    "fn": 1693,
+    "tp": 971
+  },
+  "note": "Sample rows carry real 1,053-dimensional feature vectors taken verbatim from the Lobby 2 cached evaluation set. Aggregate metrics are computed over all 55,042 held-out rows, not over this sample."
+}

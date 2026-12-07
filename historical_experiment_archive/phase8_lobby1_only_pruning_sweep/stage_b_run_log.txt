@@ -1,0 +1,127 @@
+==========================================================================
+LOBBY-1-ONLY ORIENTATION-PRUNING THRESHOLD SWEEP
+==========================================================================
+No Lobby 2 label, prediction or evaluation metric is read by this script.
+The lobby_shift statistic it thresholds is itself a Lobby-1-vs-Lobby-2
+distribution comparison -- see the module docstring.
+
+[1] Feature space
+  [PASS] Original 'fused' list has 384 names
+         len=384
+  [PASS] feature_diagnostics_v2.csv covers exactly those 384 features
+         diag=384, fused=384
+  [PASS] shift <= 0.6 reproduces the frozen 351 feature names exactly
+         rebuilt=351, reconstructed=351, identical=True
+      threshold              0.2: 190 features retained
+      threshold              0.3: 254 features retained
+      threshold              0.4: 302 features retained
+      threshold              0.5: 340 features retained
+      threshold              0.6: 351 features retained
+      threshold              0.7: 367 features retained
+      threshold              0.8: 374 features retained
+      threshold              0.9: 376 features retained
+      threshold              1.0: 379 features retained
+      threshold inf (no pruning): 384 features retained
+
+[2] Building Lobby 1 windows over the full 384-feature space
+
+[build] reading cleaned_data.parquet ...
+[build] Lobby 1: 53,709 rows  (0.5s)
+[build] windows: 52,587 x 1,152 (3.1s, 53 tracks too short)
+
+[3] Faithfulness check against the cached frozen windows
+
+[verify] reading fused_refined_0.5s_l1_window.parquet (310 MB) ...
+  [PASS] Rebuilt window count matches the cached Lobby 1 parquet
+         rebuilt=52,587, cached=52,587
+  [PASS] All 1,053 frozen feature columns present in the cached parquet
+         0 missing
+  [PASS] Labels identical to the cached parquet, row for row
+  [PASS] Rebuilt 1,053-feature matrix matches the cached parquet (max |difference| < 1e-4)
+         max |diff| = 0.000000e+00, mean |diff| = 0.000000e+00
+
+[4] Cross-validation: 10 thresholds x 5 seeds x 5 folds = 250 fits
+    t=             0.2 seed=42    CV F1@0.5 = 0.3233 +/- 0.0729   (CV F1@0.4 = 0.2877)   [35s]
+    t=             0.2 seed=123   CV F1@0.5 = 0.3112 +/- 0.0661   (CV F1@0.4 = 0.3065)   [36s]
+    t=             0.2 seed=2024  CV F1@0.5 = 0.3020 +/- 0.0933   (CV F1@0.4 = 0.3182)   [34s]
+    t=             0.2 seed=3407  CV F1@0.5 = 0.2721 +/- 0.0484   (CV F1@0.4 = 0.2665)   [34s]
+    t=             0.2 seed=9999  CV F1@0.5 = 0.2951 +/- 0.0819   (CV F1@0.4 = 0.2827)   [35s]
+    t=             0.3 seed=42    CV F1@0.5 = 0.3210 +/- 0.0660   (CV F1@0.4 = 0.3031)   [47s]
+    t=             0.3 seed=123   CV F1@0.5 = 0.3367 +/- 0.0919   (CV F1@0.4 = 0.3463)   [45s]
+    t=             0.3 seed=2024  CV F1@0.5 = 0.3487 +/- 0.0885   (CV F1@0.4 = 0.3528)   [47s]
+    t=             0.3 seed=3407  CV F1@0.5 = 0.3016 +/- 0.0420   (CV F1@0.4 = 0.3062)   [51s]
+    t=             0.3 seed=9999  CV F1@0.5 = 0.3077 +/- 0.0801   (CV F1@0.4 = 0.3084)   [50s]
+    t=             0.4 seed=42    CV F1@0.5 = 0.3811 +/- 0.1091   (CV F1@0.4 = 0.3820)   [61s]
+    t=             0.4 seed=123   CV F1@0.5 = 0.4007 +/- 0.0735   (CV F1@0.4 = 0.3973)   [61s]
+    t=             0.4 seed=2024  CV F1@0.5 = 0.4041 +/- 0.0986   (CV F1@0.4 = 0.4005)   [61s]
+    t=             0.4 seed=3407  CV F1@0.5 = 0.3605 +/- 0.0375   (CV F1@0.4 = 0.3755)   [62s]
+    t=             0.4 seed=9999  CV F1@0.5 = 0.3748 +/- 0.0825   (CV F1@0.4 = 0.3754)   [62s]
+    t=             0.5 seed=42    CV F1@0.5 = 0.3891 +/- 0.1087   (CV F1@0.4 = 0.3868)   [69s]
+    t=             0.5 seed=123   CV F1@0.5 = 0.3872 +/- 0.0766   (CV F1@0.4 = 0.3885)   [70s]
+    t=             0.5 seed=2024  CV F1@0.5 = 0.4098 +/- 0.1001   (CV F1@0.4 = 0.4155)   [75s]
+    t=             0.5 seed=3407  CV F1@0.5 = 0.3713 +/- 0.0386   (CV F1@0.4 = 0.3773)   [71s]
+    t=             0.5 seed=9999  CV F1@0.5 = 0.3905 +/- 0.0834   (CV F1@0.4 = 0.3872)   [72s]
+    t=             0.6 seed=42    CV F1@0.5 = 0.3865 +/- 0.1004   (CV F1@0.4 = 0.3874)   [74s]
+    t=             0.6 seed=123   CV F1@0.5 = 0.3953 +/- 0.0774   (CV F1@0.4 = 0.3914)   [71s]
+    t=             0.6 seed=2024  CV F1@0.5 = 0.4179 +/- 0.1043   (CV F1@0.4 = 0.4163)   [72s]
+    t=             0.6 seed=3407  CV F1@0.5 = 0.3661 +/- 0.0383   (CV F1@0.4 = 0.3849)   [71s]
+    t=             0.6 seed=9999  CV F1@0.5 = 0.3741 +/- 0.0870   (CV F1@0.4 = 0.3825)   [71s]
+    t=             0.7 seed=42    CV F1@0.5 = 0.3867 +/- 0.1113   (CV F1@0.4 = 0.3854)   [75s]
+    t=             0.7 seed=123   CV F1@0.5 = 0.3854 +/- 0.0713   (CV F1@0.4 = 0.3874)   [75s]
+    t=             0.7 seed=2024  CV F1@0.5 = 0.4100 +/- 0.1035   (CV F1@0.4 = 0.4107)   [77s]
+    t=             0.7 seed=3407  CV F1@0.5 = 0.3635 +/- 0.0350   (CV F1@0.4 = 0.3754)   [78s]
+    t=             0.7 seed=9999  CV F1@0.5 = 0.3844 +/- 0.0786   (CV F1@0.4 = 0.3768)   [104s]
+    t=             0.8 seed=42    CV F1@0.5 = 0.3800 +/- 0.1142   (CV F1@0.4 = 0.3794)   [79s]
+    t=             0.8 seed=123   CV F1@0.5 = 0.3773 +/- 0.0725   (CV F1@0.4 = 0.3801)   [81s]
+    t=             0.8 seed=2024  CV F1@0.5 = 0.4206 +/- 0.1066   (CV F1@0.4 = 0.4196)   [83s]
+    t=             0.8 seed=3407  CV F1@0.5 = 0.3624 +/- 0.0398   (CV F1@0.4 = 0.3663)   [88s]
+    t=             0.8 seed=9999  CV F1@0.5 = 0.3796 +/- 0.0724   (CV F1@0.4 = 0.3864)   [85s]
+    t=             0.9 seed=42    CV F1@0.5 = 0.3804 +/- 0.1002   (CV F1@0.4 = 0.3880)   [86s]
+    t=             0.9 seed=123   CV F1@0.5 = 0.3724 +/- 0.0719   (CV F1@0.4 = 0.3671)   [89s]
+    t=             0.9 seed=2024  CV F1@0.5 = 0.4119 +/- 0.0973   (CV F1@0.4 = 0.4096)   [83s]
+    t=             0.9 seed=3407  CV F1@0.5 = 0.3655 +/- 0.0374   (CV F1@0.4 = 0.3809)   [79s]
+    t=             0.9 seed=9999  CV F1@0.5 = 0.3767 +/- 0.0879   (CV F1@0.4 = 0.3809)   [82s]
+    t=             1.0 seed=42    CV F1@0.5 = 0.3799 +/- 0.1077   (CV F1@0.4 = 0.3779)   [82s]
+    t=             1.0 seed=123   CV F1@0.5 = 0.3858 +/- 0.0578   (CV F1@0.4 = 0.3887)   [77s]
+    t=             1.0 seed=2024  CV F1@0.5 = 0.4153 +/- 0.0939   (CV F1@0.4 = 0.4021)   [77s]
+    t=             1.0 seed=3407  CV F1@0.5 = 0.3665 +/- 0.0422   (CV F1@0.4 = 0.3826)   [79s]
+    t=             1.0 seed=9999  CV F1@0.5 = 0.3877 +/- 0.0831   (CV F1@0.4 = 0.3921)   [77s]
+    t=inf (no pruning) seed=42    CV F1@0.5 = 0.3886 +/- 0.1188   (CV F1@0.4 = 0.3842)   [75s]
+    t=inf (no pruning) seed=123   CV F1@0.5 = 0.3804 +/- 0.0688   (CV F1@0.4 = 0.3848)   [77s]
+    t=inf (no pruning) seed=2024  CV F1@0.5 = 0.4066 +/- 0.0883   (CV F1@0.4 = 0.4101)   [78s]
+    t=inf (no pruning) seed=3407  CV F1@0.5 = 0.3587 +/- 0.0340   (CV F1@0.4 = 0.3812)   [79s]
+    t=inf (no pruning) seed=9999  CV F1@0.5 = 0.3807 +/- 0.0660   (CV F1@0.4 = 0.3811)   [78s]
+
+[5] Pre-registered selection (max CV mean F1 @ p=0.5, seed 42)
+       threshold  n_base_features  cv_mean_f1_p05  cv_std_f1_p05
+             0.5              340          0.3891         0.1087
+inf (no pruning)              384          0.3886         0.1188
+             0.7              367          0.3867         0.1113
+             0.6              351          0.3865         0.1004
+             0.4              302          0.3811         0.1091
+             0.9              376          0.3804         0.1002
+             0.8              374          0.3800         0.1142
+             1.0              379          0.3799         0.1077
+             0.2              190          0.3233         0.0729
+             0.3              254          0.3210         0.0660
+
+    SELECTED: threshold 0.5 (340 features), CV mean F1 = 0.3891
+    Threshold 0.6 CV mean F1 = 0.3865
+    Would 0.6 have been selected on Lobby 1 alone? NO
+    Gap to the selected threshold: 0.0026 F1
+
+[6] Across-seed means (robustness, not the selector)
+       threshold  threshold_value  n_base_features  mean_f1_p05  std_across_seeds  mean_f1_p04
+             0.5              0.5              340       0.3896            0.0137       0.3911
+             0.6              0.6              351       0.3880            0.0201       0.3925
+             1.0              1.0              379       0.3870            0.0178       0.3887
+             0.7              0.7              367       0.3860            0.0165       0.3871
+             0.4              0.4              302       0.3842            0.0182       0.3861
+             0.8              0.8              374       0.3840            0.0217       0.3864
+inf (no pruning)              inf              384       0.3830            0.0173       0.3883
+             0.9              0.9              376       0.3814            0.0179       0.3853
+             0.3              0.3              254       0.3231            0.0196       0.3234
+             0.2              0.2              190       0.3007            0.0192       0.2923
+
+Wrote C:\Users\kagga\OneDrive\Documents\Desktop\ML\outputs_lobby1_pruning_sweep
+Total wall clock: 57.6 min

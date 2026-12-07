@@ -1,0 +1,52 @@
+{
+  "0.5s": {
+    "window_rows": 3,
+    "window_sec": 0.5,
+    "l1_total_tracks": 578,
+    "l1_retained_tracks": 525,
+    "l1_retention_pct": 90.83,
+    "l2_total_tracks": 1239,
+    "l2_retained_tracks": 1147,
+    "l2_retention_pct": 92.57
+  },
+  "1.0s": {
+    "window_rows": 5,
+    "window_sec": 1.0,
+    "l1_total_tracks": 578,
+    "l1_retained_tracks": 501,
+    "l1_retention_pct": 86.68,
+    "l2_total_tracks": 1239,
+    "l2_retained_tracks": 1097,
+    "l2_retention_pct": 88.54
+  },
+  "2.0s": {
+    "window_rows": 10,
+    "window_sec": 2.0,
+    "l1_total_tracks": 578,
+    "l1_retained_tracks": 449,
+    "l1_retention_pct": 77.68,
+    "l2_total_tracks": 1239,
+    "l2_retained_tracks": 929,
+    "l2_retention_pct": 74.98
+  },
+  "3.0s": {
+    "window_rows": 15,
+    "window_sec": 3.0,
+    "l1_total_tracks": 578,
+    "l1_retained_tracks": 393,
+    "l1_retention_pct": 67.99,
+    "l2_total_tracks": 1239,
+    "l2_retained_tracks": 719,
+    "l2_retention_pct": 58.03
+  },
+  "4.0s": {
+    "window_rows": 20,
+    "window_sec": 4.0,
+    "l1_total_tracks": 578,
+    "l1_retained_tracks": 333,
+    "l1_retention_pct": 57.61,
+    "l2_total_tracks": 1239,
+    "l2_retained_tracks": 492,
+    "l2_retention_pct": 39.71
+  }
+}

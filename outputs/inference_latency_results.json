@@ -1,0 +1,30 @@
+{
+  "repetitions": 500,
+  "feature_prep": {
+    "mean_ms": 0.0517,
+    "std_ms": 0.0191,
+    "min_ms": 0.0386,
+    "max_ms": 0.2339
+  },
+  "xgboost_predict": {
+    "mean_ms": 0.2199,
+    "std_ms": 0.0861,
+    "min_ms": 0.1448,
+    "max_ms": 0.8238
+  },
+  "total_inference": {
+    "mean_ms": 0.2716,
+    "std_ms": 0.0978,
+    "min_ms": 0.1854,
+    "max_ms": 0.9701
+  },
+  "hardware": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX (user's device, single-threaded predict_proba call measured; XGBoost n_jobs not pinned for this measurement, reflects clf's saved config)",
+  "python_version": "3.10.12",
+  "xgboost_version": "3.2.0",
+  "sklearn_version": "1.7.2",
+  "sampling_rate_hz": 5,
+  "sampling_interval_ms": 200,
+  "observation_window_sec": 0.5,
+  "observation_window_rows": 3
+}

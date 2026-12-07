@@ -1,0 +1,7 @@
+positive_F1,macro_F1,precision,recall,PR_AUC,ROC_AUC,accuracy,tn,fp,fn,tp,feature_set,window_length_sec,classifier,split,n_samples,tracks_retained_pct,positive_count
+0.2478,0.6138,0.2733,0.2267,0.1992,0.846,0.9607,12544,226,290,85,fused_refined,0.5,RandomForest,within_location_val,13145,,375
+0.2319,0.598,0.2532,0.214,0.183,0.7874,0.9314,50697,1681,2094,570,fused_refined,0.5,RandomForest,cross_location_test,55042,,2664
+0.1502,0.5364,0.0906,0.44,0.1215,0.7151,0.858,11113,1657,210,165,fused_refined,0.5,LogisticRegression,within_location_val,13145,,375
+0.1944,0.5508,0.1269,0.4152,0.1099,0.6437,0.8335,44771,7607,1558,1106,fused_refined,0.5,LogisticRegression,cross_location_test,55042,,2664
+0.3405,0.6619,0.4007,0.296,0.3146,0.8916,0.9673,12604,166,264,111,fused_refined,0.5,XGBoost,within_location_val,13145,,375
+0.2845,0.6241,0.2857,0.2834,0.2305,0.8546,0.931,50490,1888,1909,755,fused_refined,0.5,XGBoost,cross_location_test,55042,,2664

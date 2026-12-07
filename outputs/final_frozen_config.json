@@ -1,0 +1,69 @@
+{
+  "project": "Cross-Location Generalization of Human-Robot Interaction Intent Prediction",
+  "dataset": "PAR-D / Shutter Interaction Dataset (Lobby 1 train+val, Lobby 2 held-out test)",
+  "target_label": "future_interaction",
+  "feature_group": "fused_refined",
+  "n_base_features": 351,
+  "observation_window_sec": 0.5,
+  "temporal_representation": "mean + std + delta (1053 features)",
+  "classifier": "XGBoost",
+  "hyperparameters": {
+    "n_estimators": 100,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "eval_metric": "logloss",
+    "scale_pos_weight": "n_neg/n_pos on train fold",
+    "random_state": 42
+  },
+  "orientation_feature_drop_threshold": 0.6,
+  "classification_probability_threshold": {
+    "value": 0.4,
+    "selection_rule": "max mean positive-class F1 across 5-fold session-level CV within Lobby 1 only",
+    "selection_file": "threshold_sweep_summary.csv",
+    "note": "The classification threshold (0.4) is a DIFFERENT parameter from the orientation-feature-drop threshold (0.6). Both are frozen and documented separately."
+  },
+  "seed_protocol": {
+    "seeds_used_for_robustness_check": [
+      42,
+      123,
+      2024,
+      3407,
+      9999
+    ],
+    "seed_used_for_frozen_model_training": 42,
+    "note": "5 seeds were used ONLY for a Lobby-1-only CV robustness check (not 5 separate Lobby-2 evaluations). Re-run at both the old default threshold (p=0.5, file: scratch_ml/seed_robustness_results.csv) and the final selected threshold (p=0.4, file: outputs/seed_robustness_results_p04.csv) -- stable at both (mean=0.3935/std=0.0147 at p=0.5; mean=0.3983/std=0.0122 at p=0.4). The single frozen model deployed for the one Lobby-2 evaluation uses seed=42, matching all previously reported results.",
+    "cv_mean_f1_across_seeds_p0.5": {
+      "mean": 0.3935,
+      "std": 0.0147
+    },
+    "cv_mean_f1_across_seeds_p0.4": {
+      "mean": 0.3983,
+      "std": 0.0122
+    }
+  },
+  "protocol": "Lobby 1 train -> fit model. Lobby 1 val + 5-fold Lobby-1-only CV -> select feature group / window / classifier / orientation threshold / classification threshold / seed robustness. Freeze everything. Lobby 2 -> evaluated exactly once, after freezing.",
+  "frozen_on": "2026-10-05",
+  "old_result_threshold_0.5": {
+    "positive_F1": 0.3275,
+    "precision": 0.3421,
+    "recall": 0.3142,
+    "PR_AUC": 0.289,
+    "ROC_AUC": 0.8801,
+    "tn": 50768,
+    "fp": 1610,
+    "fn": 1827,
+    "tp": 837
+  },
+  "final_result_threshold_0.4": {
+    "positive_F1": 0.3371,
+    "precision": 0.3135,
+    "recall": 0.3645,
+    "PR_AUC": 0.289,
+    "ROC_AUC": 0.8801,
+    "tn": 50252,
+    "fp": 2126,
+    "fn": 1693,
+    "tp": 971
+  },
+  "note_on_change": "The final Lobby-2 F1 changes from 0.3275 (threshold=0.5, never properly selected) to 0.3371 (threshold=0.4, selected via Lobby-1-only CV). This is the correct, final, properly-selected result. PR-AUC and ROC-AUC are threshold-independent and are unchanged by this correction."
+}

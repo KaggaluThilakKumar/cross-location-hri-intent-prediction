@@ -1,0 +1,164 @@
+{
+  "checks": [
+    {
+      "name": "Source 1 loaded: archived feature_sets.json exists and has 'fused' + 'fused_refined_0.5s_only' keys",
+      "status": "PASS",
+      "detail": "path=/sessions/rcw-01quuvivnnamdzf9jstgxf6c/mnt/Desktop/ML/outputs/archive_fullfix_v2_feature_refined/feature_sets.json"
+    },
+    {
+      "name": "Original 'fused' list has exactly 384 names",
+      "status": "PASS",
+      "detail": "len=384"
+    },
+    {
+      "name": "No duplicate names in the original 384-list",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "feature_diagnostics_v2.csv covers exactly the 384 'fused' features (no more, no fewer)",
+      "status": "PASS",
+      "detail": "diag_rows=384, fused_set=384, in_diag_not_fused=0, in_fused_not_diag=0"
+    },
+    {
+      "name": "Exactly 33 features have lobby_shift > 0.6 (the documented orientation-pruning count)",
+      "status": "PASS",
+      "detail": "actual=33: ['ankle_left_quat_w', 'ankle_right_quat_x', 'ankle_right_quat_y', 'ankle_right_quat_z', 'clavicle_left_quat_y', 'clavicle_left_quat_z', 'ear_left_quat_w', 'ear_left_quat_x', 'ear_left_quat_y', 'ear_left_quat_z', 'ear_left_y_sin', 'ear_right_y_sin', 'elbow_left_quat_y', 'eye_left_quat_w', 'eye_left_quat_y', 'eye_right_quat_w', 'eye_right_quat_y', 'foot_left_quat_w', 'foot_left_quat_y', 'foot_right_quat_x', 'foot_right_quat_z', 'head_y_sin', 'hip_right_quat_w', 'hip_right_quat_y', 'knee_left_quat_w', 'knee_left_quat_x', 'knee_right_quat_x', 'knee_right_quat_y', 'knee_right_quat_z', 'neck_quat_w', 'nose_y_sin', 'shoulder_left_quat_y', 'shoulder_left_quat_z']"
+    },
+    {
+      "name": "Exactly 351 features remain after the >0.6 shift filter",
+      "status": "PASS",
+      "detail": "actual=351"
+    },
+    {
+      "name": "All 33 shift>0.6-dropped features carry an orientation-style name marker (quat/_cos/_sin/yaw/angle)",
+      "status": "PASS",
+      "detail": "non-orientation-looking dropped features: []"
+    },
+    {
+      "name": "Candidate A bundle has exactly 351 stored feature_cols",
+      "status": "PASS",
+      "detail": "actual=351"
+    },
+    {
+      "name": "Candidate A's own feature_set_name field",
+      "status": "PASS",
+      "detail": "feature_set_name='fused_refined'"
+    },
+    {
+      "name": "Candidate B bundle has exactly 1053 stored feature_cols",
+      "status": "PASS",
+      "detail": "actual=1053"
+    },
+    {
+      "name": "Candidate B's own feature_group field is 'fused_refined'",
+      "status": "PASS",
+      "detail": "feature_group='fused_refined'"
+    },
+    {
+      "name": "Candidate B's 1053 names reduce to exactly 351 unique base names after stripping __mean/__std/__delta",
+      "status": "PASS",
+      "detail": "actual=351"
+    },
+    {
+      "name": "Candidate B's 1053 columns are exactly [351 __mean][351 __std][351 __delta] in matching order",
+      "status": "PASS",
+      "detail": "mean==std: True, std==delta: True"
+    },
+    {
+      "name": "'archived_feature_sets.json['fused_refined_0.5s_only']' matches Candidate A's list exactly (name AND order)",
+      "status": "PASS",
+      "detail": "same_content=True, same_order=True"
+    },
+    {
+      "name": "'feature_diagnostics_v2.csv filtered (lobby_shift<=0.6, fused-list order)' matches Candidate A's list exactly (name AND order)",
+      "status": "PASS",
+      "detail": "same_content=True, same_order=True"
+    },
+    {
+      "name": "'Candidate B's stripped __mean-block base names' matches Candidate A's list exactly (name AND order)",
+      "status": "PASS",
+      "detail": "same_content=True, same_order=True"
+    },
+    {
+      "name": "All retained (351) features belong to the original 384-feature fused set",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "1053 = 351 * 3 (mean+std+delta) temporal input dimension",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "PASS": true,
+  "frozen_config_raw": {
+    "project": "Cross-Location Generalization of Human-Robot Interaction Intent Prediction",
+    "dataset": "PAR-D / Shutter Interaction Dataset (Lobby 1 train+val, Lobby 2 held-out test)",
+    "target_label": "future_interaction",
+    "feature_group": "fused_refined",
+    "n_base_features": 351,
+    "observation_window_sec": 0.5,
+    "temporal_representation": "mean + std + delta (1053 features)",
+    "classifier": "XGBoost",
+    "hyperparameters": {
+      "n_estimators": 100,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "eval_metric": "logloss",
+      "scale_pos_weight": "n_neg/n_pos on train fold",
+      "random_state": 42
+    },
+    "orientation_feature_drop_threshold": 0.6,
+    "classification_probability_threshold": {
+      "value": 0.4,
+      "selection_rule": "max mean positive-class F1 across 5-fold session-level CV within Lobby 1 only",
+      "selection_file": "threshold_sweep_summary.csv",
+      "note": "The classification threshold (0.4) is a DIFFERENT parameter from the orientation-feature-drop threshold (0.6). Both are frozen and documented separately."
+    },
+    "seed_protocol": {
+      "seeds_used_for_robustness_check": [
+        42,
+        123,
+        2024,
+        3407,
+        9999
+      ],
+      "seed_used_for_frozen_model_training": 42,
+      "note": "5 seeds were used ONLY for a Lobby-1-only CV robustness check (not 5 separate Lobby-2 evaluations). Re-run at both the old default threshold (p=0.5, file: scratch_ml/seed_robustness_results.csv) and the final selected threshold (p=0.4, file: outputs/seed_robustness_results_p04.csv) -- stable at both (mean=0.3935/std=0.0147 at p=0.5; mean=0.3983/std=0.0122 at p=0.4). The single frozen model deployed for the one Lobby-2 evaluation uses seed=42, matching all previously reported results.",
+      "cv_mean_f1_across_seeds_p0.5": {
+        "mean": 0.3935,
+        "std": 0.0147
+      },
+      "cv_mean_f1_across_seeds_p0.4": {
+        "mean": 0.3983,
+        "std": 0.0122
+      }
+    },
+    "protocol": "Lobby 1 train -> fit model. Lobby 1 val + 5-fold Lobby-1-only CV -> select feature group / window / classifier / orientation threshold / classification threshold / seed robustness. Freeze everything. Lobby 2 -> evaluated exactly once, after freezing.",
+    "frozen_on": "2026-10-05",
+    "old_result_threshold_0.5": {
+      "positive_F1": 0.3275,
+      "precision": 0.3421,
+      "recall": 0.3142,
+      "PR_AUC": 0.289,
+      "ROC_AUC": 0.8801,
+      "tn": 50768,
+      "fp": 1610,
+      "fn": 1827,
+      "tp": 837
+    },
+    "final_result_threshold_0.4": {
+      "positive_F1": 0.3371,
+      "precision": 0.3135,
+      "recall": 0.3645,
+      "PR_AUC": 0.289,
+      "ROC_AUC": 0.8801,
+      "tn": 50252,
+      "fp": 2126,
+      "fn": 1693,
+      "tp": 971
+    },
+    "note_on_change": "The final Lobby-2 F1 changes from 0.3275 (threshold=0.5, never properly selected) to 0.3371 (threshold=0.4, selected via Lobby-1-only CV). This is the correct, final, properly-selected result. PR-AUC and ROC-AUC are threshold-independent and are unchanged by this correction."
+  }
+}

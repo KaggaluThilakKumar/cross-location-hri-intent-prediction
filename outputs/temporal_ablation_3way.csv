@@ -1,0 +1,4 @@
+temporal_rep,n_features,within_F1,within_precision,within_recall,cross_F1,cross_precision,cross_recall,cross_PR_AUC
+Mean only,351,0.3459,0.3802,0.3173,0.2878,0.2783,0.298,0.2315
+Mean + Std,702,0.3427,0.412,0.2933,0.2922,0.3274,0.2639,0.2603
+Mean + Std + Delta (frozen),1053,0.3836,0.4674,0.3253,0.3275,0.3421,0.3142,0.289

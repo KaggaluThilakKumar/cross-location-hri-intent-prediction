@@ -1,0 +1,122 @@
+{
+  "computed_metrics": {
+    "F1": 0.3371,
+    "precision": 0.3135,
+    "recall": 0.3645,
+    "PR_AUC": 0.289,
+    "ROC_AUC": 0.8801,
+    "TN": 50252,
+    "FP": 2126,
+    "FN": 1693,
+    "TP": 971
+  },
+  "expected_frozen_metrics": {
+    "F1": 0.3371,
+    "precision": 0.3135,
+    "recall": 0.3645,
+    "PR_AUC": 0.289,
+    "ROC_AUC": 0.8801,
+    "TN": 50252,
+    "FP": 2126,
+    "FN": 1693,
+    "TP": 971
+  },
+  "exact_differences": {
+    "F1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "PR_AUC": 0.0,
+    "ROC_AUC": 0.0,
+    "TN": 0,
+    "FP": 0,
+    "FN": 0,
+    "TP": 0
+  },
+  "all_exact_match": true,
+  "max_abs_prob_diff_vs_live_predictions_csv": 2.9763793985004838e-08,
+  "threshold_used": 0.4,
+  "n_rows": 55042,
+  "n_positive": 2664,
+  "environment": {
+    "python_version": "3.10.12",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "ML_DIR": "/sessions/rcw-01quuvivnnamdzf9jstgxf6c/mnt/Desktop/ML"
+  },
+  "run_log": [
+    {
+      "step": "Load frozen_config.json and Phase 2 reconstructed feature list",
+      "status": "OK",
+      "detail": "base_features=351"
+    },
+    {
+      "step": "Built expected 1053-column list (351 mean + 351 std + 351 delta, in Phase-2 order)",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "step": "Load Lobby-2 cached parquet",
+      "status": "OK",
+      "detail": "shape=(55042, 1056), path=/sessions/rcw-01quuvivnnamdzf9jstgxf6c/mnt/Desktop/ML/historical_experiment_archive/cached_data/lobby2_test_fused_refined_0.5s.parquet"
+    },
+    {
+      "step": "Load Candidate B (outputs/models_full45/fused_refined_0.5s_XGBoost.joblib)",
+      "status": "OK",
+      "detail": "feature_group='fused_refined', n_feat_cols=1053"
+    },
+    {
+      "step": "Candidate B's own stored feature_cols match the Phase-2-reconstructed 1053-column list EXACTLY",
+      "status": "OK",
+      "detail": "exact match, all 1053 names and order"
+    },
+    {
+      "step": "All 1053 required columns are present in the cached Lobby-2 parquet",
+      "status": "OK",
+      "detail": "missing=[]"
+    },
+    {
+      "step": "Required metadata columns present (seq_id, pid, future_interaction)",
+      "status": "OK",
+      "detail": "missing=[]"
+    },
+    {
+      "step": "Prepared X_test / y_test",
+      "status": "OK",
+      "detail": "X_test.shape=(55042, 1053)"
+    },
+    {
+      "step": "Generated predictions with Candidate B",
+      "status": "OK",
+      "detail": "n_predictions=55042"
+    },
+    {
+      "step": "Applied frozen classification threshold (0.4)",
+      "status": "OK",
+      "detail": ""
+    },
+    {
+      "step": "Computed F1 / precision / recall / PR-AUC / ROC-AUC",
+      "status": "OK",
+      "detail": "F1=0.3371, precision=0.3135, recall=0.3645, PR_AUC=0.289, ROC_AUC=0.8801"
+    },
+    {
+      "step": "Computed confusion matrix",
+      "status": "OK",
+      "detail": "TN=50252, FP=2126, FN=1693, TP=971"
+    },
+    {
+      "step": "Compared computed metrics against the expected frozen values",
+      "status": "OK",
+      "detail": "all_exact_match=True, diffs={'F1': 0.0, 'precision': 0.0, 'recall': 0.0, 'PR_AUC': 0.0, 'ROC_AUC': 0.0, 'TN': 0, 'FP': 0, 'FN': 0, 'TP': 0}"
+    },
+    {
+      "step": "Compared reproduced probabilities against the live outputs/lobby2_test_predictions.csv (read-only)",
+      "status": "OK",
+      "detail": "row_order_aligned=True, max_abs_prob_diff=2.9763793985004838e-08"
+    }
+  ],
+  "candidate_used": "Candidate B (outputs/models_full45/fused_refined_0.5s_XGBoost.joblib) -- Candidate A never loaded"
+}

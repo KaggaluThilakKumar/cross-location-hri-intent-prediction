@@ -1,0 +1,16 @@
+# Fixed light theme so the demonstration renders identically on any machine
+# and reproduces the screenshots used in the report and the presentation.
+# Remove this file (or set base = "dark") to follow the operating-system theme.
+
+[theme]
+base = "light"
+primaryColor = "#4C78A8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6F9"
+textColor = "#1F2430"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,297 @@
+{
+  "total": 57,
+  "passed": 57,
+  "failed": 0,
+  "environment": {
+    "python": "3.13.13",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  },
+  "checks": [
+    {
+      "name": "streamlit is importable",
+      "passed": true,
+      "detail": "version 1.67.0"
+    },
+    {
+      "name": "plotly is importable",
+      "passed": true,
+      "detail": "version 7.1.0"
+    },
+    {
+      "name": "module `config` imports",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "module `model_loader` imports",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "module `prediction` imports",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "module `visualization` imports",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "module `feature_semantics` imports",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Model artifact is the expected bundle (model + feature_cols)",
+      "passed": true,
+      "detail": "keys = ['classifier_name', 'feature_cols', 'feature_group', 'model', 'window_name']"
+    },
+    {
+      "name": "Model declares 1053 input features",
+      "passed": true,
+      "detail": "len(feature_cols) = 1053"
+    },
+    {
+      "name": "model.n_features_in_ agrees with stored feature_cols",
+      "passed": true,
+      "detail": "n_features_in_ = 1053"
+    },
+    {
+      "name": "Positive class located in model.classes_",
+      "passed": true,
+      "detail": "classes_ = [0, 1], positive-class column = 1"
+    },
+    {
+      "name": "Phase-2 reconstructed 1,053-column list matches the model's own feature_cols exactly (same names, same order)",
+      "passed": true,
+      "detail": "351 base features x 3 temporal representations"
+    },
+    {
+      "name": "Model path is the frozen Candidate-B artifact",
+      "passed": true,
+      "detail": "C:\\Users\\kagga\\OneDrive\\Documents\\Desktop\\ML_FINAL\\outputs\\models_full45\\fused_refined_0.5s_XGBoost.joblib"
+    },
+    {
+      "name": "Feature group recorded as 'fused_refined'",
+      "passed": true,
+      "detail": "got 'fused_refined'"
+    },
+    {
+      "name": "Observation window recorded as 0.5s",
+      "passed": true,
+      "detail": "got '0.5s'"
+    },
+    {
+      "name": "Classifier recorded as XGBoost",
+      "passed": true,
+      "detail": "got 'XGBoost'"
+    },
+    {
+      "name": "351 base features recovered",
+      "passed": true,
+      "detail": "got 351"
+    },
+    {
+      "name": "1053 model input columns",
+      "passed": true,
+      "detail": "got 1053"
+    },
+    {
+      "name": "Hyperparameters match the frozen configuration",
+      "passed": true,
+      "detail": "n_estimators=100, max_depth=6, lr=0.1, eval_metric=logloss, seed=42, scale_pos_weight=34.247542"
+    },
+    {
+      "name": "Demo sample bundle loads",
+      "passed": true,
+      "detail": "1200 rows x 1059 columns"
+    },
+    {
+      "name": "Frozen prediction record loads",
+      "passed": true,
+      "detail": "55,042 rows"
+    },
+    {
+      "name": "All 1,053 model input columns present",
+      "passed": true,
+      "detail": "0 missing"
+    },
+    {
+      "name": "Metadata columns present (seq_id, pid, future_interaction)",
+      "passed": true,
+      "detail": "all present"
+    },
+    {
+      "name": "No missing values in the model input matrix",
+      "passed": true,
+      "detail": "0 NaN cells"
+    },
+    {
+      "name": "Target column is binary {0, 1}",
+      "passed": true,
+      "detail": "observed values = [0, 1]"
+    },
+    {
+      "name": "Positive-class index resolved from model.classes_, not hard-coded",
+      "passed": true,
+      "detail": "classes_=[0, 1], index=1"
+    },
+    {
+      "name": "Extracted column equals predict_proba[:, index of class 1]",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Probabilities lie in [0, 1]",
+      "passed": true,
+      "detail": "range [0.000229, 0.986637]"
+    },
+    {
+      "name": "predict_proba rows sum to 1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Positive column is consistent with model.predict at p=0.5",
+      "passed": true,
+      "detail": "a mismatch here would indicate the wrong probability column"
+    },
+    {
+      "name": "25 individual sample predictions executed successfully",
+      "passed": true,
+      "detail": "cells observed: ['FN', 'FP', 'TN', 'TP']"
+    },
+    {
+      "name": "Per-sample feature table has 351 rows x (mean, std, delta)",
+      "passed": true,
+      "detail": "351 rows"
+    },
+    {
+      "name": "apply_threshold is p >= 0.4 (inclusive at the boundary)",
+      "passed": true,
+      "detail": "[0.0, 0.1, 0.39999, 0.4, 0.40001, 0.5, 1.0] -> [0, 0, 0, 1, 1, 1, 1]"
+    },
+    {
+      "name": "Thresholding the bundled samples agrees with recomputation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "confusion_cell is correct for all four combinations",
+      "passed": true,
+      "detail": "(1,1)->TP, (0,0)->TN, (0,1)->FP, (1,0)->FN"
+    },
+    {
+      "name": "Live-derived cells match the cells recorded from frozen predictions",
+      "passed": true,
+      "detail": "1200/1200 agree"
+    },
+    {
+      "name": "Cell counts agree with sklearn's confusion_matrix",
+      "passed": true,
+      "detail": "{'TN': 300, 'FP': 300, 'FN': 300, 'TP': 300}"
+    },
+    {
+      "name": "f1 = 0.3371",
+      "passed": true,
+      "detail": "computed 0.33709425 -> 0.3371"
+    },
+    {
+      "name": "precision = 0.3135",
+      "passed": true,
+      "detail": "computed 0.31352922 -> 0.3135"
+    },
+    {
+      "name": "recall = 0.3645",
+      "passed": true,
+      "detail": "computed 0.36448949 -> 0.3645"
+    },
+    {
+      "name": "pr_auc = 0.2890",
+      "passed": true,
+      "detail": "computed 0.28896191 -> 0.2890"
+    },
+    {
+      "name": "roc_auc = 0.8801",
+      "passed": true,
+      "detail": "computed 0.88007115 -> 0.8801"
+    },
+    {
+      "name": "TN = 50,252",
+      "passed": true,
+      "detail": "computed 50,252"
+    },
+    {
+      "name": "FP = 2,126",
+      "passed": true,
+      "detail": "computed 2,126"
+    },
+    {
+      "name": "FN = 1,693",
+      "passed": true,
+      "detail": "computed 1,693"
+    },
+    {
+      "name": "TP = 971",
+      "passed": true,
+      "detail": "computed 971"
+    },
+    {
+      "name": "Total evaluated samples = 55,042",
+      "passed": true,
+      "detail": "computed 55,042"
+    },
+    {
+      "name": "Every bundled sample has a matching frozen reference probability",
+      "passed": true,
+      "detail": "1200 rows"
+    },
+    {
+      "name": "Max |live - frozen| probability difference < 1e-6",
+      "passed": true,
+      "detail": "max 6.421371e-08, mean 4.794109e-09, median 1.658401e-09"
+    },
+    {
+      "name": "Thresholded decisions identical for 100% of bundled samples",
+      "passed": true,
+      "detail": "1200/1200 identical"
+    },
+    {
+      "name": "Sample identifiers match the Phase 3 prediction record row-for-row",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Max |live - Phase 3| probability difference < 1e-6",
+      "passed": true,
+      "detail": "max 6.421371e-08"
+    },
+    {
+      "name": "SHA-256 unchanged: fused_refined_0.5s_XGBoost.joblib",
+      "passed": true,
+      "detail": "18b722f0a4a877f6\u2026 -> 18b722f0a4a877f6\u2026"
+    },
+    {
+      "name": "SHA-256 unchanged: lobby2_test_predictions.csv",
+      "passed": true,
+      "detail": "ac1f001871f58abf\u2026 -> ac1f001871f58abf\u2026"
+    },
+    {
+      "name": "SHA-256 unchanged: final_frozen_config.json",
+      "passed": true,
+      "detail": "1cc657b11f56e39e\u2026 -> 1cc657b11f56e39e\u2026"
+    },
+    {
+      "name": "SHA-256 unchanged: fused_refined_reconstructed.json",
+      "passed": true,
+      "detail": "4db4e3009facd20d\u2026 -> 4db4e3009facd20d\u2026"
+    },
+    {
+      "name": "SHA-256 unchanged: run_frozen_evaluation_predictions.csv",
+      "passed": true,
+      "detail": "7044820944041b25\u2026 -> 7044820944041b25\u2026"
+    }
+  ]
+}

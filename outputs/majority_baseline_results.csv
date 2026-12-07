@@ -1,0 +1,3 @@
+split,n_samples,positive_count,negative_count,accuracy,precision,recall,f1,tn,fp,fn,tp
+within_location_val (Lobby 1),13145,375,12770,0.9715,0.0,0.0,0.0,12770,0,375,0
+cross_location_test (Lobby 2),55042,2664,52378,0.9516,0.0,0.0,0.0,52378,0,2664,0

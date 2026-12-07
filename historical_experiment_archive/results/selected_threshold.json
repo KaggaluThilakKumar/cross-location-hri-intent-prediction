@@ -1,0 +1,7 @@
+{
+  "selected_threshold": 0.4,
+  "cv_mean_f1": 0.39714524877304097,
+  "cv_mean_precision": 0.3506909222859836,
+  "cv_mean_recall": 0.5081601393005903,
+  "selection_rule": "max mean positive-class F1 across 5-fold Lobby-1-only CV, fused_refined/0.5s/XGBoost"
+}

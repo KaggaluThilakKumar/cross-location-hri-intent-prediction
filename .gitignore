@@ -1,0 +1,42 @@
+# ---------------------------------------------------------------------------
+# Large data files
+#
+# GitHub rejects any single file over 100 MB. Nine files in this project are
+# larger than that (3.78 GB in total), so they stay on disk and out of the
+# repository. data/README.md records exactly what they are and where they live.
+# ---------------------------------------------------------------------------
+data/*.parquet
+data/*.zip
+data/*.csv
+outputs/windows/
+outputs/cleaned_data.parquet
+historical_experiment_archive/cached_data/
+*.zip
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Virtual environments
+# ---------------------------------------------------------------------------
+.venv/
+.venv-*/
+venv/
+env/
+
+# ---------------------------------------------------------------------------
+# Editors and operating system
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*~

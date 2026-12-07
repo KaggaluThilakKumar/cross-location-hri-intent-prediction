@@ -1,0 +1,3 @@
+positive_F1,precision,recall,PR_AUC,ROC_AUC,tn,fp,fn,tp,temporal_rep,split,n_samples,positive_count
+0.3459,0.3802,0.3173,0.3231,0.9026,12576,194,256,119,mean_only_refined,within_location_val,13145,375
+0.2878,0.2783,0.298,0.2315,0.8581,50319,2059,1870,794,mean_only_refined,cross_location_test,55042,2664

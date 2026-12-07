@@ -1,0 +1,180 @@
+{
+  "experiment": "Lobby-1-only orientation-pruning threshold sweep",
+  "run_utc": "2026-11-18T07:25:26+00:00",
+  "relationship_to_frozen_result": "This is a NEW, separate experiment. It does not modify, replace or re-validate the frozen Candidate B model, its predictions, its configuration or its reported Lobby 2 results, and it does not eliminate the historical selection bias -- the frozen model was trained under the original, Lobby-2-informed procedure.",
+  "lobby2_usage_disclosure": "No Lobby 2 label, prediction or evaluation metric was read during threshold selection. However, the lobby_shift statistic being thresholded is itself defined as the standardized mean difference of each feature's distribution between Lobby 1 and Lobby 2, so the pruning CRITERION uses unlabelled Lobby 2 covariates by construction and cannot be made Lobby-1-only. What is controlled here is the THRESHOLD VALUE, which is the decision that was originally made by inspecting Lobby 2 F1.",
+  "pre_registered_selection_rule": "Maximum mean positive-class F1 across 5-fold session-level cross-validation within Lobby 1, decision probability 0.5, random_state=42 -- identical to the historical protocol in historical_experiment_archive/scripts/cv_threshold_check.py.",
+  "protocol": {
+    "data": "Lobby 1 only, from outputs/cleaned_data.parquet",
+    "split": "KFold(n_splits=5, shuffle=True, random_state=seed) over sorted unique seq_id -- session level, never row level",
+    "window_rows": 3,
+    "window_seconds": 0.5,
+    "temporal_representation": "mean + std + delta",
+    "classifier": "XGBClassifier",
+    "hyperparameters": {
+      "n_estimators": 100,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "eval_metric": "logloss",
+      "scale_pos_weight": "n_neg/n_pos on each training fold"
+    },
+    "selector_decision_probability": 0.5,
+    "secondary_decision_probability": 0.4,
+    "seeds": [
+      42,
+      123,
+      2024,
+      3407,
+      9999
+    ],
+    "thresholds_tested": [
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5",
+      "0.6",
+      "0.7",
+      "0.8",
+      "0.9",
+      "1.0",
+      "inf (no pruning)"
+    ],
+    "n_fits": 250,
+    "wall_clock_seconds": 3459.0
+  },
+  "structural_checks": [
+    {
+      "check": "Original 'fused' list has 384 names",
+      "passed": true,
+      "detail": "len=384"
+    },
+    {
+      "check": "feature_diagnostics_v2.csv covers exactly those 384 features",
+      "passed": true,
+      "detail": "diag=384, fused=384"
+    },
+    {
+      "check": "shift <= 0.6 reproduces the frozen 351 feature names exactly",
+      "passed": true,
+      "detail": "rebuilt=351, reconstructed=351, identical=True"
+    },
+    {
+      "check": "Rebuilt window count matches the cached Lobby 1 parquet",
+      "passed": true,
+      "detail": "rebuilt=52,587, cached=52,587"
+    },
+    {
+      "check": "All 1,053 frozen feature columns present in the cached parquet",
+      "passed": true,
+      "detail": "0 missing"
+    },
+    {
+      "check": "Labels identical to the cached parquet, row for row",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Rebuilt 1,053-feature matrix matches the cached parquet (max |difference| < 1e-4)",
+      "passed": true,
+      "detail": "max |diff| = 0.000000e+00, mean |diff| = 0.000000e+00"
+    }
+  ],
+  "result": {
+    "selected_threshold": "0.5",
+    "selected_n_base_features": 340,
+    "selected_cv_mean_f1_p05": 0.3891,
+    "frozen_threshold_0.6_cv_mean_f1_p05": 0.3865,
+    "frozen_0.6_independently_reselected": false,
+    "f1_gap_selected_minus_0.6": 0.0026
+  },
+  "environment": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "xgboost": "3.4.1",
+    "sklearn": "1.9.1"
+  },
+  "across_seed_ranking": [
+    {
+      "threshold": "0.5",
+      "threshold_value": 0.5,
+      "n_base_features": 340,
+      "mean_f1_p05": 0.3896,
+      "std_across_seeds": 0.0137,
+      "mean_f1_p04": 0.3911
+    },
+    {
+      "threshold": "0.6",
+      "threshold_value": 0.6,
+      "n_base_features": 351,
+      "mean_f1_p05": 0.388,
+      "std_across_seeds": 0.0201,
+      "mean_f1_p04": 0.3925
+    },
+    {
+      "threshold": "1.0",
+      "threshold_value": 1.0,
+      "n_base_features": 379,
+      "mean_f1_p05": 0.387,
+      "std_across_seeds": 0.0178,
+      "mean_f1_p04": 0.3887
+    },
+    {
+      "threshold": "0.7",
+      "threshold_value": 0.7,
+      "n_base_features": 367,
+      "mean_f1_p05": 0.386,
+      "std_across_seeds": 0.0165,
+      "mean_f1_p04": 0.3871
+    },
+    {
+      "threshold": "0.4",
+      "threshold_value": 0.4,
+      "n_base_features": 302,
+      "mean_f1_p05": 0.3842,
+      "std_across_seeds": 0.0182,
+      "mean_f1_p04": 0.3861
+    },
+    {
+      "threshold": "0.8",
+      "threshold_value": 0.8,
+      "n_base_features": 374,
+      "mean_f1_p05": 0.384,
+      "std_across_seeds": 0.0217,
+      "mean_f1_p04": 0.3864
+    },
+    {
+      "threshold": "inf (no pruning)",
+      "threshold_value": Infinity,
+      "n_base_features": 384,
+      "mean_f1_p05": 0.383,
+      "std_across_seeds": 0.0173,
+      "mean_f1_p04": 0.3883
+    },
+    {
+      "threshold": "0.9",
+      "threshold_value": 0.9,
+      "n_base_features": 376,
+      "mean_f1_p05": 0.3814,
+      "std_across_seeds": 0.0179,
+      "mean_f1_p04": 0.3853
+    },
+    {
+      "threshold": "0.3",
+      "threshold_value": 0.3,
+      "n_base_features": 254,
+      "mean_f1_p05": 0.3231,
+      "std_across_seeds": 0.0196,
+      "mean_f1_p04": 0.3234
+    },
+    {
+      "threshold": "0.2",
+      "threshold_value": 0.2,
+      "n_base_features": 190,
+      "mean_f1_p05": 0.3007,
+      "std_across_seeds": 0.0192,
+      "mean_f1_p04": 0.2923
+    }
+  ]
+}

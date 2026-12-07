@@ -1,0 +1,13 @@
+# Normalise text line endings so the repository stays clean across machines.
+* text=auto eol=lf
+
+# Binary deliverables and artifacts — never touch these.
+*.pdf   binary
+*.docx  binary
+*.pptx  binary
+*.png   binary
+*.jpg   binary
+*.parquet binary
+*.joblib  binary
+*.npy     binary
+*.zip     binary
